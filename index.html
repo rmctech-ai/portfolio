@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raul Cachola — Cloud and AI automation portfolio</title>
+<meta name="claude:search" content="A futuristic recruiter-facing portfolio for a junior cloud engineer and AI automation specialist. An animated network of cloud and automation services sits in the hero; below are credentials, a filterable project console with shipped, building and planned work, AWS lab domains, a roadmap, experience and contact. Dark neon console look with a light option; also called a resume site or developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070f;--panel:#0b1222;--panel2:#101a30;--ink:#e6ecff;--mute:#93a3c8;--line:#1c2a4a;--cy:#22d3ee;--mg:#ff2d7a;--ok:#34d399;--warn:#fbbf24;--glow:0 0 0 1px #22d3ee33,0 0 24px #22d3ee22}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--panel2:#eef2fa;--ink:#0b1530;--mute:#4a5677;--line:#d6deee;--cy:#0e7490;--mg:#d0105a;--ok:#047857;--warn:#a16207;--glow:0 0 0 1px #0e749033}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:18px}
+a{color:var(--cy)}section{padding:64px 0}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.lede{color:var(--mute);max-width:68ch;margin:10px 0 28px}
+.k{color:var(--cy);font-weight:600}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.logo{font-family:"Chakra Petch";font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}.logo span{color:var(--cy)}
+nav .links{display:flex;gap:18px}nav .links a{color:var(--mute);text-decoration:none;font-size:15px}nav .links a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-height:40px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media(max-width:820px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><a class="logo" href="#top">RC<span>/</span>cloud</a><div class="links"><a href="#cloud">Cloud</a><a href="#automation">Automation</a><a href="#labs">AWS labs</a><a href="#roadmap">Roadmap</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><button id="theme" aria-label="Switch colour theme">Light</button></div></nav>
+
+<style>
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:99px;padding:4px 12px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:p 2s infinite}
+@keyframes p{50%{opacity:.35}}
+.hero h1{font-size:clamp(38px,5.6vw,60px);margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--cy);text-shadow:0 0 28px color-mix(in srgb,var(--cy) 45%,transparent)}
+.hero p{color:var(--mute);max-width:56ch;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 13px;font-size:14px;color:var(--mute)}.chip b{display:block;color:var(--ink);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;text-decoration:none;font-weight:600}
+.cta .p{background:var(--mg);color:#fff;box-shadow:0 0 24px color-mix(in srgb,var(--mg) 45%,transparent)}.cta .s{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.viz{position:relative;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 50% 40%,var(--panel2),var(--panel));box-shadow:var(--glow);overflow:hidden}
+#net{display:block;width:100%;height:440px}
+.viz small{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}#net{height:340px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div>
+<span class="status"><i></i>Open to Junior Cloud Engineer and AI Automation Engineer roles · remote or hybrid</span>
+<h1>Raul Cachola<br>builds <em>cloud</em> systems that <em>automate</em> work.</h1>
+<p class="role">Junior Cloud Engineer · AI Automation Engineer</p>
+<p>AWS Certified Cloud Practitioner and AWS re/Start graduate. I combine hands-on AWS (VPC, EC2, RDS, Lambda, CloudFormation) with two years of client AI automation in n8n, GoHighLevel, HubSpot and Claude, and I'm heading toward cloud security and solutions architecture.</p>
+<div class="chips">
+<div class="chip"><b>AWS Certified Cloud Practitioner</b>CLF-C02 · Dec 2026</div>
+<div class="chip"><b>AWS re/Start Graduate</b>Nov 2026</div>
+<div class="chip"><b>Technical support background</b>Concentrix · HostGator account</div>
+</div>
+<div class="cta"><a class="p" href="#cloud">Cloud projects</a><a class="s" href="#automation">Automation projects</a><a class="s" href="https://www.linkedin.com/in/raulcachola">LinkedIn</a><a class="s" href="https://github.com/rmctech-ai">GitHub</a></div>
+</div>
+<div class="viz"><canvas id="net" role="img" aria-label="Animated network of the services I work with: Route 53, load balancer, EC2, RDS, S3, Lambda, SNS and CloudWatch on the cloud side, connected to n8n, Claude, GoHighLevel, HubSpot and Slack on the automation side"></canvas><small>Services I've built with, cloud on the left, automation on the right</small></div>
+</div></header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.stats div{padding:22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font-family:"Chakra Petch";font-size:38px;color:var(--cy);line-height:1}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<div class="wrap"><div class="stats">
+<div><b>25</b><span>hands-on AWS labs, documented</span></div>
+<div><b>19</b><span>client automations with real screenshots</span></div>
+<div><b>19</b><span>self-built Explorer courses on GitHub Pages</span></div>
+<div><b>30+</b><span>NextWork cloud and AI projects</span></div>
+</div></div>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.bar button{background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
+.bar button[aria-pressed=true]{color:var(--bg);background:var(--cy);border-color:var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--glow)}
+.card img{width:100%;height:180px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.card .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.st{display:inline-flex;align-items:center;gap:6px}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.s{color:var(--ok)}.st.w{color:var(--warn)}.st.p{color:var(--mute)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}.tags span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mute)}
+.card a.more{font-size:14px;font-weight:600;text-decoration:none}
+.hidden{display:none!important}
+.sub{font-size:20px;margin:36px 0 16px;color:var(--ink);display:flex;align-items:center;gap:10px}.sub::before{content:"";width:18px;height:2px;background:var(--cy)}
+#automation{background:var(--panel2);border-block:1px solid var(--line)}
+.more-list{margin-top:18px;color:var(--mute)}.more-list summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<section id="cloud"><div class="wrap">
+<h2>Cloud engineering</h2>
+<p class="lede">AWS infrastructure I've built in live accounts: networking, compute, databases, serverless and infrastructure as code. Open any card to see how it works.</p>
+<h3 class="sub">Hands-on AWS and DevOps builds</h3>
+<div class="grid">
+<article class="card" data-id="cfn-vpc" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>AWS · re/Start</span><span class="st s">Shipped</span></div><h3>VPC + EC2 from my own CloudFormation template</h3><p>Parameterised template: VPC, internet gateway, subnet, route table, security group and a t3.micro with an SSM-resolved AMI.</p><div class="tags"><span>CloudFormation</span><span>VPC</span><span>EC2</span></div></div></article>
+<article class="card" data-id="aws-networking" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/vpc-peering.webp" alt="VPC peering architecture diagram" loading="lazy"><div class="b"><div class="meta"><span>AWS · NextWork · 9 projects</span><span class="st s">Completed</span></div><h3>AWS networking series</h3><p>From a first VPC to peering, endpoints and Flow Logs: nine connected projects building one network step by step.</p><div class="tags"><span>VPC</span><span>Peering</span><span>Endpoints</span><span>Flow Logs</span></div></div></article>
+<article class="card" data-id="cloudtrail" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>AWS · re/Start</span><span class="st s">Shipped</span></div><h3>CloudTrail investigation with Athena</h3><p>Traced who altered a website and opened SSH by querying CloudTrail logs with Athena SQL.</p><div class="tags"><span>CloudTrail</span><span>Athena</span><span>Security</span></div></div></article>
+<article class="card" data-id="serverless-pipeline" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>AWS · re/Start</span><span class="st s">Shipped</span></div><h3>Event-driven serverless pipeline</h3><p>S3 upload triggers a Python Lambda that counts words and emails the result through SNS.</p><div class="tags"><span>S3</span><span>Lambda</span><span>SNS</span></div></div></article>
+<article class="card" data-id="aurora" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/aurora.webp" alt="Aurora and EC2 security group diagram" loading="lazy"><div class="b"><div class="meta"><span>AWS · NextWork</span><span class="st s">Completed</span></div><h3>Aurora database with EC2</h3><p>An Amazon Aurora database inside a VPC, reachable only from an EC2 instance through paired security groups.</p><div class="tags"><span>Aurora</span><span>EC2</span><span>Security groups</span></div></div></article>
+<article class="card" data-id="aws-foundations" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>AWS · NextWork · beginners challenge</span><span class="st s">Completed</span></div><h3>AWS account, IAM and S3 foundations</h3><p>Secured a new AWS account with MFA and billing alerts, controlled access with IAM, and hosted a static website on S3.</p><div class="tags"><span>IAM</span><span>MFA</span><span>S3 hosting</span></div></div></article>
+<article class="card" data-id="rag-docker" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/ollama.webp" alt="Flow diagram of a prompt going to a local Ollama model" loading="lazy"><div class="b"><div class="meta"><span>DevOps · NextWork</span><span class="st s">Completed</span></div><h3>RAG API, containerised with Docker</h3><p>A FastAPI retrieval API backed by ChromaDB and a local Ollama model, packaged in a Docker image and published to Docker Hub.</p><div class="tags"><span>FastAPI</span><span>ChromaDB</span><span>Docker</span></div></div></article>
+<article class="card" data-id="git-series" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/g/git-series-1.webp" alt="Git workflow diagram" loading="lazy"><div class="b"><div class="meta"><span>DevOps · 3 projects</span><span class="st s">Completed</span></div><h3>Git and GitHub workflow</h3><p>Version control for a learning log: commits, branching and rebasing, merge conflicts, pull requests and merging on GitHub.</p><div class="tags"><span>Git</span><span>GitHub</span><span>Pull requests</span></div></div></article>
+</div>
+<h3 class="sub">Learning tools I built and published</h3>
+<div class="grid">
+<article class="card" data-id="explorer" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>GitHub Pages · self-built</span><span class="st s">Live</span></div><h3>Explorer course series</h3><p>Interactive courses I built to learn and teach: IAM, VPC, IaC, Serverless, CI/CD, Cloud Security, Well-Architected, SAA, Linux, Python, SQL, Bash, Git, HTTP and more.</p><div class="tags"><span>19 courses</span><span>HTML/JS</span></div></div></article>
+<article class="card" data-id="saa-explorer" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>GitHub Pages · self-built</span><span class="st s">Live</span></div><h3>SAA Explorer</h3><p>Interactive study course for the AWS Solutions Architect Associate exam, my next certification.</p><div class="tags"><span>AWS SAA</span></div></div></article>
+<article class="card" data-id="city-map" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>GitHub Pages · self-built</span><span class="st s">Live</span></div><h3>AWS City Map study kit</h3><p>Visual reviewer that maps AWS services onto a city, with five design-only system architectures.</p><div class="tags"><span>AWS</span><span>Architecture</span></div></div></article>
+</div>
+</div></section>
+
+<section id="automation"><div class="wrap">
+<h2>AI automation</h2>
+<p class="lede">Workflows I delivered for clients, systems I run myself, and AI engineering projects with Claude Code, MCP and multi-agent tools.</p>
+<h3 class="sub">Client automations</h3>
+<div class="grid">
+<article class="card" data-id="ecom-chat" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/n8n-ecommerce-chat.webp" alt="n8n workflow for an AI chat assistant" loading="lazy"><div class="b"><div class="meta"><span>n8n · client work</span><span class="st s">Shipped</span></div><h3>E-commerce AI chat assistant</h3><p>Conversational agent that answers customer questions, handles bulk orders, applies discounts and keeps context across the chat.</p><div class="tags"><span>n8n</span><span>Gemini</span><span>AI agent</span></div></div></article>
+<article class="card" data-id="trading-agent" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/n8n-trading-ai.webp" alt="n8n stock analysis workflow" loading="lazy"><div class="b"><div class="meta"><span>n8n · client work</span><span class="st s">Shipped</span></div><h3>No-code trading AI agent</h3><p>Pulls market data across timeframes plus news sentiment, sends it to Gemini, then delivers the insight on Telegram.</p><div class="tags"><span>n8n</span><span>Gemini</span><span>Telegram</span></div></div></article>
+<article class="card" data-id="hubspot-sync" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/hubspot-crm.webp" alt="HubSpot contacts view" loading="lazy"><div class="b"><div class="meta"><span>HubSpot · client work</span><span class="st s">Shipped</span></div><h3>HubSpot CRM + n8n contact automation</h3><p>Keeps HubSpot contacts, lead scoring and engagement tracking in sync through n8n workflows.</p><div class="tags"><span>HubSpot</span><span>n8n</span><span>CRM</span></div></div></article>
+<article class="card" data-id="repstack" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/ghl-repstack.webp" alt="GoHighLevel opportunities pipeline" loading="lazy"><div class="b"><div class="meta"><span>GoHighLevel · client work</span><span class="st s">Shipped</span></div><h3>RepStack CRM pipeline</h3><p>Opportunity pipeline from lead to close with stage rules and automated task routing.</p><div class="tags"><span>GoHighLevel</span><span>Pipelines</span></div></div></article>
+<article class="card" data-id="content-engine" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/zapier-content.webp" alt="Zapier content repurposing workflow" loading="lazy"><div class="b"><div class="meta"><span>Zapier · client work</span><span class="st s">Shipped</span></div><h3>Content repurposing engine</h3><p>Turns meeting transcripts into several content formats, with path conditions routing each output.</p><div class="tags"><span>Zapier</span><span>AI</span><span>Paths</span></div></div></article>
+<article class="card" data-id="telecom-webhook" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/n8n-telecom-webhook.webp" alt="n8n telecom webhook workflow" loading="lazy"><div class="b"><div class="meta"><span>n8n · client work</span><span class="st s">Shipped</span></div><h3>Telecom webhook integration</h3><p>Receives telecom events by webhook, normalises the data, applies conditional checks and updates GoHighLevel.</p><div class="tags"><span>n8n</span><span>Webhooks</span><span>GoHighLevel</span></div></div></article>
+</div>
+<details class="more-list"><summary>13 more client automations</summary>
+<p>Lead generation and email scraping to Sheets · Hybrid mastermind challenge workflow · Lead capture with instant follow-up · Lead action automation · Advanced lead management · Blog publishing automation · Form leads with smart budget routing · Slack team notifications · Multi-platform form sync · WordPress + WooCommerce suite · Wistia video analytics · ConvertKit email campaigns · Monday.dev project tracker. <a href="https://raul-automates-it.lovable.app">See them with screenshots →</a></p></details>
+<h3 class="sub">My own AI systems</h3>
+<div class="grid">
+<article class="card" data-id="lead-agent" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>n8n + Claude · my own system</span><span class="st s">Live</span></div><h3>AI lead qualification agent</h3><p>Scores inbound leads with Claude and routes them to Gmail, Google Sheets, Slack and Calendly. Runs as my own lead intake.</p><div class="tags"><span>n8n</span><span>Claude API</span><span>Slack</span><span>Calendly</span></div></div></article>
+<article class="card" data-id="email-triage" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>n8n · personal build</span><span class="st s">Shipped</span></div><h3>Email triage automation</h3><p>Gmail trigger, LLM classification and Switch routing into Slack and Google Sheets.</p><div class="tags"><span>n8n</span><span>Gemini</span><span>Gmail</span></div></div></article>
+<article class="card" data-id="quota-pipeline" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>n8n + Supabase · personal build</span><span class="st s">Shipped</span></div><h3>Quota notification pipeline</h3><p>14-node workflow with throttle logic and Supabase tracking, so alerts fire once instead of flooding inboxes.</p><div class="tags"><span>n8n</span><span>Supabase</span></div></div></article>
+<article class="card" data-id="pii-tool" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>Python · prototype</span><span class="st s">Prototype</span></div><h3>PII anonymisation tool</h3><p>Microsoft Presidio prototype that strips personal data from documents, built around a law-firm scenario.</p><div class="tags"><span>Python</span><span>Presidio</span><span>Privacy</span></div></div></article>
+<article class="card" data-id="revenue-dashboard" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>Vercel · personal build</span><span class="st s">Live</span></div><h3>Revenue analytics dashboard with AI</h3><p>Revenue dashboard project I generated and deployed on Vercel.</p><div class="tags"><span>Dashboard</span><span>Vercel</span></div></div></article>
+</div>
+<h3 class="sub">AI engineering projects</h3>
+<div class="grid">
+<article class="card" data-id="guardrails" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/guardrails.webp" alt="Claude Code guardrails diagram" loading="lazy"><div class="b"><div class="meta"><span>Claude Code · NextWork</span><span class="st s">Completed</span></div><h3>Claude Code guardrails</h3><p>Defence in depth for an AI coding agent: permission deny rules, hooks that block risky commands and edits, and project rules in CLAUDE.md.</p><div class="tags"><span>Claude Code</span><span>Hooks</span><span>Security</span></div></div></article>
+<article class="card" data-id="second-brain" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/second-brain.webp" alt="Second brain workflow diagram" loading="lazy"><div class="b"><div class="meta"><span>Claude Code · NextWork</span><span class="st s">Completed</span></div><h3>AI second brain</h3><p>Notes from Claude, ChatGPT, Granola and Notion are compiled by Claude Code into a cross-linked Obsidian wiki with slash commands.</p><div class="tags"><span>Claude Code</span><span>Obsidian</span><span>Markdown</span></div></div></article>
+<article class="card" data-id="skills" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/skills.webp" alt="Claude Code skills diagram" loading="lazy"><div class="b"><div class="meta"><span>Claude Code · NextWork</span><span class="st s">Completed</span></div><h3>Claude Code skills</h3><p>Two chained skills that turn "commit my changes" into a smart Git commit plus an updated changelog.</p><div class="tags"><span>Claude Code</span><span>Skills</span><span>Git</span></div></div></article>
+<article class="card" data-id="worktrees" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/worktrees.webp" alt="Git worktrees diagram" loading="lazy"><div class="b"><div class="meta"><span>Claude Code · NextWork</span><span class="st s">Completed</span></div><h3>Parallel features with Git worktrees</h3><p>Built a budget tracker app with three Claude Code sessions working on separate features in parallel Git worktrees.</p><div class="tags"><span>Claude Code</span><span>Git worktrees</span><span>JavaScript</span></div></div></article>
+<article class="card" data-id="paper-mcp" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/paper-mcp.webp" alt="Design to code via MCP diagram" loading="lazy"><div class="b"><div class="meta"><span>Claude Code · NextWork</span><span class="st s">Completed</span></div><h3>Design to code through MCP</h3><p>Claude Code reads a design from Paper over MCP and generates a React and Tailwind site.</p><div class="tags"><span>MCP</span><span>React</span><span>Tailwind</span></div></div></article>
+<article class="card" data-id="nextsound" tabindex="0" role="button" aria-haspopup="dialog"><div class="b"><div class="meta"><span>Cursor + Claude Code · NextWork · 3 projects</span><span class="st s">Completed</span></div><h3>NextSound music app</h3><p>Built a Spotify-style app with Cursor, added a share feature with Claude Code, and a likes feature on a live Supabase database through MCP.</p><div class="tags"><span>Cursor</span><span>Claude Code</span><span>Supabase MCP</span></div></div></article>
+<article class="card" data-id="crewai" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/crewai.webp" alt="CrewAI agents diagram" loading="lazy"><div class="b"><div class="meta"><span>CrewAI · NextWork</span><span class="st s">Completed</span></div><h3>Multi-agent blog writing crew</h3><p>Researcher, writer and editor agents that produce a blog post with the Gemini API.</p><div class="tags"><span>CrewAI</span><span>Gemini</span><span>Python</span></div></div></article>
+<article class="card" data-id="claude-projects" tabindex="0" role="button" aria-haspopup="dialog"><img src="img/g/claude-projects-1.webp" alt="Claude Code welcome screen" loading="lazy"><div class="b"><div class="meta"><span>Claude · NextWork · 5 projects</span><span class="st s">Completed</span></div><h3>Claude foundations and prompt engineering</h3><p>Getting started with Claude Code, a custom status line, comparing Claude.ai, Code and Cowork, and prompt engineering for healthcare and research.</p><div class="tags"><span>Claude Code</span><span>Prompting</span></div></div></article>
+</div>
+</div></section>
+
+
+<style>
+#labs{border-bottom:1px solid var(--line)}
+.doms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.dom{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.dom h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dom h3 span{font-size:14px;color:var(--cy)}
+.dom p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.fix{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.fix div{border-left:3px solid var(--mg);padding:4px 0 4px 14px;font-size:15px;color:var(--mute)}.fix b{color:var(--ink);display:block;font-weight:600}
+</style>
+<section id="labs"><div class="wrap">
+<h2>25 AWS labs, by domain</h2>
+<p class="lede">Built in live AWS accounts during AWS re/Start and documented step by step with screenshots.</p>
+<div class="doms">
+<div class="dom"><h3>Networking <span>4</span></h3><p>VPC with public/private subnets, NAT and bastion host; VPC troubleshooting with Flow Logs; Route 53 failover; S3 static site.</p></div>
+<div class="dom"><h3>Infrastructure as code <span>3</span></h3><p>My own VPC + EC2 template; stack create, update and delete; drift detection and fixing a failed delete.</p></div>
+<div class="dom"><h3>Compute and scaling <span>4</span></h3><p>EC2 web app; Auto Scaling with the CLI; load balancer in front of an Auto Scaling group; Systems Manager.</p></div>
+<div class="dom"><h3>Serverless <span>2</span></h3><p>S3 → Lambda → SNS word counter; scheduled Lambda sales report with layers and Parameter Store.</p></div>
+<div class="dom"><h3>Storage and databases <span>7</span></h3><p>Database migration to RDS; RDS build and queries; SQL operations; scheduled EBS snapshots; secure S3 sharing; EBS; Python file handling.</p></div>
+<div class="dom"><h3>Security and operations <span>5</span></h3><p>CloudTrail + Athena; CloudWatch agent, alarms and AWS Config; AWS CLI and IAM; tag-based operations.</p></div>
+</div>
+<div class="fix">
+<div><b>SSH refused by EC2 Instance Connect</b>Security group had no port 22 rule. Added it.</div>
+<div><b>InvalidAMIID.NotFound</b>AMI IDs are Region-specific; aligned the script's Region.</div>
+<div><b>CloudFormation DELETE_FAILED</b>Bucket still held objects; deleted the stack and retained the bucket.</div>
+</div>
+</div></section>
+
+<style>
+.road{position:relative;display:grid;gap:14px;padding-left:26px}
+.road::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cy),var(--mg))}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+.step::before{content:"";position:absolute;left:-25px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cy)}
+.step.w::before{background:var(--warn);border-color:var(--warn);box-shadow:0 0 10px var(--warn)}
+.step p{margin:0;color:var(--mute);font-size:15px;grid-column:1/-1}
+.step.slot{border-style:dashed;background:transparent}
+</style>
+<section id="roadmap"><div class="wrap">
+<h2>Roadmap</h2>
+<p class="lede">What I'm building next. Each project gets its own repo, architecture diagram, write-up, demo video and teardown notes.</p>
+<div class="road">
+<div class="step w"><h3>Hardened private n8n on AWS</h3><span class="st w">Building</span><p>Self-hosted automation platform inside a private VPC, locked down with least-privilege IAM.</p></div>
+<div class="step"><h3>InvoiceIQ</h3><span class="st p">Planned</span><p>Serverless AI invoice processing on AWS, designed against the Well-Architected Framework. Interactive simulator already in the repo.</p></div>
+<div class="step"><h3>Invoice and AP automation</h3><span class="st p">Planned</span><p>Accounts-payable workflow from inbox to approval.</p></div>
+<div class="step"><h3>Law firm intake automation</h3><span class="st p">Planned</span><p>Client intake for a law firm, building on my PII anonymisation prototype.</p></div>
+<div class="step"><h3>GuardRail-AWS</h3><span class="st p">Planned</span><p>Cloud security guardrails project. Interactive simulator already in the repo.</p></div>
+<div class="step"><h3>ClinicQueue</h3><span class="st p">Planned</span><p>Real-world clinic system on AWS. Interactive simulator already in the repo.</p></div>
+<div class="step"><h3>AI speaking and interview coach</h3><span class="st p">Planned</span><p>Voice interviewer on AWS with Amazon Polly and AI follow-up questions, in English and Taglish.</p></div>
+<div class="step"><h3>HR AI assistant on Amazon Bedrock</h3><span class="st p">Planned</span><p>Bedrock AgentCore, Lambda, DynamoDB and an S3 knowledge base.</p></div>
+<div class="step slot"><h3>Next NextWork project</h3><span class="st p">Open slot</span><p>Reserved for upcoming NextWork builds.</p></div>
+<div class="step slot"><h3>Next NextWork project</h3><span class="st p">Open slot</span><p>Reserved for upcoming NextWork builds.</p></div>
+</div>
+</div></section>
+
+<style>
+#experience{background:var(--panel2);border-block:1px solid var(--line)}
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.job .d{color:var(--cy);font-size:15px;font-weight:600}.job p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr);gap:4px}}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.stack span{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font-size:14px}
+</style>
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<div style="margin-top:22px">
+<div class="job"><div class="d">2026</div><div><h3>AWS re/Start, cloud computing program</h3><p>Scholarship. Linux, networking, Python, databases, security and 25+ AWS labs. Graduated November 2026.</p></div></div>
+<div class="job"><div class="d">Nov 2024 – Aug 2026</div><div><h3>Freelance AI automation specialist and CRM consultant</h3><p>n8n, GoHighLevel, HubSpot, Zapier, Make and Claude API workflows for clients in the US, UK and Australia.</p></div></div>
+<div class="job"><div class="d">Mar 2021 – May 2023</div><div><h3>Technical web advisor · Concentrix, HostGator account</h3><p>Web hosting, WordPress, DNS, email and Linux server troubleshooting for customers.</p></div></div>
+<div class="job"><div class="d">Feb – Dec 2020</div><div><h3>Technical support representative · Teleperformance, Boost Mobile account</h3><p>Front-line technical troubleshooting for mobile customers.</p></div></div>
+<div class="job"><div class="d">2001</div><div><h3>Associate in Electrical Engineering · Saint Louis University</h3></div></div>
+</div>
+<div class="stack"><span>AWS</span><span>Linux</span><span>Python</span><span>SQL</span><span>CloudFormation</span><span>n8n</span><span>Claude API</span><span>GoHighLevel</span><span>HubSpot</span><span>Supabase</span><span>FastAPI</span><span>SAP BTP</span><span>Git</span></div>
+</div></section>
+
+<style>
+#contact{text-align:center;padding:80px 0}
+#contact h2{font-size:clamp(32px,5vw,48px)}#contact p{color:var(--mute)}#contact .cta{justify-content:center;margin-top:24px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 20px 28px}
+</style>
+<section id="contact"><div class="wrap">
+<h2>Let's build something <span class="k">reliable</span>.</h2>
+<p>Junior Cloud Engineer, AI Automation Engineer and Cloud Support roles · Cagayan Valley, Philippines · remote or hybrid</p>
+<div class="cta"><a class="p" href="https://www.linkedin.com/in/raulcachola">Message me on LinkedIn</a><a class="s" href="https://github.com/rmctech-ai">GitHub</a><a class="s" href="https://rmctech-ai.github.io">Learning hub</a><a class="s" href="https://raul-automates-it.lovable.app">Automation portfolio</a></div>
+</div></section>
+<style>
+.role{font-family:"Chakra Petch";font-size:19px;color:var(--ink)!important;margin:-4px 0 12px;letter-spacing:.02em}
+.card{cursor:pointer}.card:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.card .b::after{content:"View details →";color:var(--cy);font-size:14px;font-weight:600;padding-top:4px}
+dialog{width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);box-shadow:var(--glow)}
+dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
+.dh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
+.dh span{font-size:14px;color:var(--mute)}
+#dx{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
+.db{padding:22px 24px 28px}
+.db h2{font-size:clamp(24px,3.5vw,32px)}
+.db img{width:100%;border-radius:12px;border:1px solid var(--line);margin:18px 0 4px}
+.db h3{margin:22px 0 8px;font-size:16px;color:var(--cy)}
+.db p{color:var(--mute);margin:0}
+.flow{display:grid;gap:8px;counter-reset:f;padding:0;margin:0;list-style:none}
+.flow li{counter-increment:f;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;color:var(--mute)}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1px solid var(--cy);color:var(--cy);font-weight:600;font-size:14px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.dl a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:6px}
+.gal img{flex:0 0 86%;width:86%;height:auto;max-height:440px;object-fit:contain;background:var(--panel2);scroll-snap-align:start;margin:0!important}
+.gnav{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--mute);font-size:14px}.gnav button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}
+.wu{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--panel2)}
+.wu summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.wu>div{padding:4px 18px 18px;max-height:60vh;overflow:auto}
+.wu h4,.wu h5,.wu h6{font-family:"Chakra Petch";color:var(--ink);margin:18px 0 6px;font-size:16px}.wu p,.wu li{color:var(--mute);font-size:15px;margin:6px 0}
+.note{font-size:13px;color:var(--mute);margin-top:18px!important}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><span id="dk"></span><button id="dx" aria-label="Close details">×</button></div><div class="db" id="dbody"></div></dialog>
+<footer>Raul Cachola · Draft portfolio · write-ups are being added as projects ship</footer>
+
+<script>
+{
+const r=document.documentElement,tb=document.getElementById('theme');
+const setT=t=>{r.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('rc-theme',t)}catch(e){}};
+let t='dark';try{t=localStorage.getItem('rc-theme')||'dark'}catch(e){}
+setT(t);tb.addEventListener('click',()=>{setT(r.dataset.theme==='dark'?'light':'dark');draw()});
+
+const cards=[...document.querySelectorAll('.card[data-id]')];
+
+
+const G={"aws-networking": ["aws-networking-1.webp", "aws-networking-2.webp", "aws-networking-3.webp", "aws-networking-4.webp", "aws-networking-5.webp", "aws-networking-6.webp", "aws-networking-7.webp", "aws-networking-8.webp", "aws-networking-9.webp"], "aurora": ["aurora-1.webp", "aurora-2.webp"], "guardrails": ["guardrails-1.webp", "guardrails-2.webp", "guardrails-3.webp", "guardrails-4.webp", "guardrails-5.webp"], "second-brain": ["second-brain-1.webp", "second-brain-2.webp", "second-brain-3.webp"], "skills": ["skills-1.webp", "skills-2.webp"], "worktrees": ["worktrees-1.webp"], "paper-mcp": ["paper-mcp-1.webp"], "claude-projects": ["claude-projects-1.webp", "claude-projects-2.webp", "claude-projects-3.webp", "claude-projects-4.webp", "claude-projects-5.webp", "claude-projects-6.webp", "claude-projects-7.webp", "claude-projects-8.webp", "claude-projects-9.webp", "claude-projects-10.webp"], "crewai": ["crewai-1.webp"], "rag-docker": ["rag-docker-1.webp"], "git-series": ["git-series-1.webp", "git-series-2.webp", "git-series-3.webp"]};
+let WU=null;const loadWU=()=>WU?Promise.resolve(WU):fetch('writeups.json').then(r=>r.json()).then(j=>WU=j).catch(()=>({}));
+const D={
+'aws-networking':{k:'AWS · NextWork · 9 projects · completed',t:'AWS networking series',img:'img/vpc-peering.webp',
+ p:'Networking is the foundation of every AWS architecture, so I built one network end to end, adding a new piece in each project.',
+ f:['Build a VPC: CIDR ranges, public subnet and internet gateway.','Traffic flow and security: route tables, network ACLs and security groups.','Create a private subnet with its own route table and ACL, then launch EC2 instances into both subnets.','Test connectivity between instances and the internet.','Connect two VPCs with VPC peering.','Monitor traffic with VPC Flow Logs.','Reach S3 from inside the VPC, then switch to a VPC endpoint so traffic stays off the public internet.'],
+ tools:'Amazon VPC · EC2 · S3 · VPC peering · VPC endpoints · Flow Logs · CloudWatch',role:'Built and documented all nine projects.',l:[['Build a VPC','http://learn.nextwork.org/projects/aws-networks-vpc'],['VPC peering','http://learn.nextwork.org/projects/aws-networks-peering'],['VPC endpoints','http://learn.nextwork.org/projects/aws-networks-endpoints'],['Flow Logs','http://learn.nextwork.org/projects/aws-networks-monitoring']]},
+'aurora':{k:'AWS · NextWork · completed',t:'Aurora database with EC2',img:'img/aurora.webp',
+ p:'A database should never face the internet. Only the application server should be able to reach it.',
+ f:['Created an Amazon Aurora database inside a VPC.','Gave the database and the EC2 instance their own security groups.','Allowed database traffic only from the EC2 security group.','Connected to Aurora from the EC2 instance.'],
+ tools:'Amazon Aurora · EC2 · security groups · VPC',role:'Built the setup end to end.'},
+'aws-foundations':{k:'AWS · NextWork · completed',t:'AWS account, IAM and S3 foundations',
+ p:'Every AWS project starts with a secure account and the right permissions.',
+ f:['Set up the AWS account, billing, Free Tier alerts and MFA on the root user.','Created IAM users, groups and JSON policies, an account alias, and tested access with the Policy Simulator.','Hosted a static website on S3 using bucket policies and the bucket endpoint.'],
+ tools:'AWS IAM · MFA · AWS Budgets alerts · Amazon S3 · EC2',role:'Completed the AWS beginners challenge projects.',l:[['Account setup project','http://learn.nextwork.org/projects/aws-account-setup']]},
+'rag-docker':{k:'DevOps · NextWork · completed',t:'RAG API, containerised with Docker',img:'img/ollama.webp',
+ p:'Learn how retrieval-augmented generation works, then package it the way DevOps teams ship apps.',
+ f:['Installed Ollama and ran a local LLM on my own machine.','Built a FastAPI service with Uvicorn and Swagger UI that stores embeddings in ChromaDB and answers questions from my documents.','Wrote a Dockerfile and built an image of the API.','Published the image to Docker Hub and pulled it back to run.'],
+ tools:'Ollama · FastAPI · Uvicorn · ChromaDB · Docker · Docker Hub',role:'Built and containerised the API across three projects.'},
+'git-series':{k:'DevOps · 3 projects · completed',t:'Git and GitHub workflow',
+ p:'Cloud and automation work lives in Git, so I practised the full team workflow.',
+ f:['Set up Git and a code editor and tracked a markdown learning log.','Created branches, rebased and resolved merge conflicts.','Opened pull requests and merged them on GitHub.'],
+ tools:'Git · GitHub · Cursor',role:'Completed all three projects.'},
+'revenue-dashboard':{k:'Vercel · personal build · live',t:'Revenue analytics dashboard with AI',
+ p:'A revenue dashboard project I generated and deployed myself.',
+ f:['Built the dashboard as a web app.','Pushed it to a public GitHub repo.','Deployed it on Vercel.'],
+ tools:'Vercel · GitHub',role:'Built and deployed it.',l:[['View repo','https://github.com/rmctech-ai/revenue-dashboard']]},
+'guardrails':{k:'Claude Code · NextWork · completed',t:'Claude Code guardrails',img:'img/guardrails.webp',
+ p:'AI coding agents are powerful, so they need limits before they touch real projects and secrets.',
+ f:['Permission deny rules stop Claude from reading .env files or running curl.','A file-protector hook blocks edits to sensitive files.','A command-validator hook blocks destructive commands such as rm -rf.','CLAUDE.md adds project rules, and secrets come from environment variables.'],
+ tools:'Claude Code · settings.json · shell hooks · jq',role:'Configured and tested every layer.',l:[['View on NextWork','http://learn.nextwork.org/projects/claude-code-safety-guardrails']]},
+'second-brain':{k:'Claude Code · NextWork · completed',t:'AI second brain',img:'img/second-brain.webp',
+ p:'Notes were scattered across Claude, ChatGPT, Granola and Notion, and ideas got lost.',
+ f:['Exports from each tool go into a raw/ folder.','Claude Code follows CLAUDE.md rules to compile them into linked wiki pages.','Custom slash commands handle /ingest, /query, /lint and /log.','Obsidian shows the result as a connected knowledge graph.'],
+ tools:'Claude Code · Obsidian · Markdown · slash commands',role:'Built the vault, rules and commands.',l:[['View on NextWork','http://learn.nextwork.org/projects/ai-second-brain-claude-code']]},
+'skills':{k:'Claude Code · NextWork · completed',t:'Claude Code skills',img:'img/skills.webp',
+ p:'Turn a repeated chore into one reusable instruction.',
+ f:['Prompt: "commit my changes".','Skill 1 writes a smart commit message.','Skill 2 updates the changelog.','Result: a Git commit plus an updated CHANGELOG.md.'],
+ tools:'Claude Code skills · Git',role:'Wrote and chained both skills.',l:[['View on NextWork','http://learn.nextwork.org/projects/ai-claude-code-skills']]},
+'worktrees':{k:'Claude Code · NextWork · completed',t:'Parallel features with Git worktrees',img:'img/worktrees.webp',
+ p:'Build several features at once without the work colliding.',
+ f:['Created three Git worktrees from the main repo.','Ran a separate Claude Code session in each.','Built the income, expense and reports features of a budget tracker in parallel.','Merged everything into the complete app, saved with localStorage.'],
+ tools:'Claude Code · Git worktrees · HTML, CSS, JavaScript',role:'Ran the parallel sessions and merged the features.'},
+'paper-mcp':{k:'Claude Code · NextWork · completed',t:'Design to code through MCP',img:'img/paper-mcp.webp',
+ p:'Turn a design into working code without rebuilding it by hand.',
+ f:['Designed the page in Paper Desktop.','Connected Claude Code to Paper through MCP with read and write access.','Claude Code generated the site in React and Tailwind.','Previewed the live site locally.'],
+ tools:'Paper · Claude Code · MCP · React · Tailwind',role:'Set up the MCP connection and built the site.'},
+'nextsound':{k:'Cursor + Claude Code · NextWork · 3 projects · completed',t:'NextSound music app',
+ p:'Practise an AI-first development workflow on a real codebase, from onboarding to a live database.',
+ f:['Built and explored a Spotify-style app with Cursor.','Added a Share Track feature with Claude Code: share button, clipboard copy and a toast.','Added a Likes feature on a live Supabase database through Cursor and the Supabase MCP server.'],
+ tools:'Cursor · Claude Code · Supabase · MCP',role:'Built all three features.',l:[['Cursor project','http://learn.nextwork.org/projects/ai-workspace-cursor'],['Claude Code feature','http://learn.nextwork.org/projects/ai-workspace-claudecode'],['Supabase MCP','http://learn.nextwork.org/projects/ai-workspace-mcp']]},
+
+'ecom-chat':{k:'n8n · client work · shipped',t:'E-commerce AI chat assistant',img:'img/n8n-ecommerce-chat.webp',
+ p:'Online stores lose sales when customer questions and bulk-order requests wait for a human. The client wanted an assistant that could answer, quote and keep the conversation going on its own.',
+ f:['A chat message arrives and triggers the n8n workflow.','An AI Agent node running the Google Gemini chat model reads the question, with Simple Memory keeping earlier turns in context.','The agent answers product questions, handles bulk orders and applies the discount rules.','The reply goes back to the customer in the same conversation.'],
+ tools:'n8n · AI Agent node · Google Gemini · Simple Memory',role:'Designed and built the workflow, the agent instructions and the discount logic.'},
+'trading-agent':{k:'n8n · client work · shipped',t:'No-code trading AI agent',img:'img/n8n-trading-ai.webp',
+ p:'Checking several charts and the news before every trade is slow. This agent gathers it all and gives one summarised view.',
+ f:['A schedule or request starts the workflow.','HTTP nodes pull price data for several timeframes plus recent news from market APIs.','The data is merged and sent to Google Gemini with a structured analysis prompt.','The insight is delivered to Telegram.'],
+ tools:'n8n · market data APIs · Google Gemini · Telegram',role:'Built the data aggregation, prompt and delivery steps.',n:'An analysis tool, not financial advice.'},
+'hubspot-sync':{k:'HubSpot + n8n · client work · shipped',t:'HubSpot CRM + n8n contact automation',img:'img/hubspot-crm.webp',
+ p:'Contact data was arriving from email, forms and the website, and the sales team was updating HubSpot by hand.',
+ f:['Form, email and website activity trigger n8n.','n8n enriches the contact and creates or updates the HubSpot record.','Lead scoring and follow-up workflows run from the interaction data.','The customer journey stays in sync across channels.'],
+ tools:'HubSpot · n8n · webhooks',role:'Mapped the CRM properties and built the sync and scoring workflows.'},
+'repstack':{k:'GoHighLevel · client work · shipped',t:'RepStack CRM pipeline',img:'img/ghl-repstack.webp',
+ p:'The sales team needed one view of every opportunity from first contact to close, with no tasks falling through.',
+ f:['New leads enter the GoHighLevel pipeline.','Stage rules move opportunities forward.','Tasks are routed to the right rep automatically at each stage.','The pipeline view shows where every deal stands.'],
+ tools:'GoHighLevel pipelines and workflows',role:'Set up the pipeline stages, automations and task routing.'},
+'content-engine':{k:'Zapier · client work · shipped',t:'Content repurposing engine',img:'img/zapier-content.webp',
+ p:'Recorded meetings held useful content that never got published because rewriting it took too long.',
+ f:['A new meeting recording triggers the Zap.','The transcription is created.','Path conditions decide which formats each piece should become.','AI turns it into blog-ready assets.'],
+ tools:'Zapier · Paths · AI',role:'Built the Zap, its path logic and the prompts.'},
+'telecom-webhook':{k:'n8n · client work · shipped',t:'Telecom webhook integration',img:'img/n8n-telecom-webhook.webp',
+ p:'Events from a telecom provider (calls, SMS) needed to land in GoHighLevel so contacts and follow-ups stayed current.',
+ f:['The telecom provider posts an event to an n8n webhook.','n8n normalises the payload into one format.','Conditional checks decide whether to create or update the contact.','GoHighLevel is updated and the right communication workflow starts.'],
+ tools:'n8n · webhooks · telecom API · GoHighLevel',role:'Built the webhook endpoint, data mapping and CRM logic.'},
+'lead-agent':{k:'n8n + Claude · my own system · live',t:'AI lead qualification agent',
+ p:'As a freelancer I needed every enquiry answered and scored quickly, without reading each one myself.',
+ f:['A new lead arrives by form or email.','Claude scores the lead against my ideal-client criteria.','The lead is logged in Google Sheets and I get a Slack alert.','Qualified leads receive a Calendly booking link by Gmail.'],
+ tools:'n8n · Claude API · Gmail · Google Sheets · Slack · Calendly',role:'Designed, built and run it as my own lead intake.'},
+'email-triage':{k:'n8n · personal build · shipped',t:'Email triage automation',
+ p:'A busy inbox mixes urgent client mail with newsletters and noise.',
+ f:['A Gmail trigger picks up each new email.','An LLM (Gemini) classifies it.','A Switch node routes it by category.','Important mail goes to Slack and everything is logged in Google Sheets.'],
+ tools:'n8n · Gmail · Gemini · Slack · Google Sheets',role:'Built the workflow end to end.'},
+'quota-pipeline':{k:'n8n + Supabase · personal build · shipped',t:'Quota notification pipeline',
+ p:'Usage alerts were firing repeatedly and flooding inboxes.',
+ f:['The workflow checks usage against quota.','Supabase stores what has already been sent.','Throttle logic decides whether a new alert is due.','One email goes out per threshold instead of many.'],
+ tools:'n8n (14 nodes) · Supabase · email',role:'Designed the throttle logic and the Supabase tracking table.'},
+'pii-tool':{k:'Python · prototype',t:'PII anonymisation tool',
+ p:'Law firms can\'t send client documents containing personal data to AI tools.',
+ f:['A document is loaded.','Microsoft Presidio detects names, emails, phone numbers and other personal data.','Detected values are replaced with placeholders.','The cleaned text is safe to use in AI workflows.'],
+ tools:'Python · Microsoft Presidio',role:'Built the prototype as a demo for law-firm automation.',n:'This prototype feeds into my planned law firm intake automation.'},
+'cfn-vpc':{k:'AWS · re/Start lab · shipped',t:'VPC + EC2 from my own CloudFormation template',
+ p:'Clicking through the console to build networks is slow and easy to get wrong. The goal was a repeatable template.',
+ f:['Parameters set the VPC and subnet CIDR blocks.','The template creates the VPC, internet gateway and attachment, subnet and route table.','A security group controls access.','A t3.micro EC2 instance launches with its AMI resolved from SSM Parameter Store, so it works in any Region.'],
+ tools:'AWS CloudFormation (YAML) · VPC · EC2 · SSM Parameter Store',role:'Wrote and iterated on the template until the stack built cleanly.',n:'The lab required SSH open to 0.0.0.0/0; in production I would restrict it to a known IP range or use Session Manager.'},
+'cloudtrail':{k:'AWS · re/Start lab · shipped',t:'CloudTrail investigation with Athena',
+ p:'A website had been changed and SSH opened on a server. The task: find out who did it.',
+ f:['Created a CloudTrail trail delivering logs to S3.','Built an Athena table over the log files.','Queried the events with SQL to filter the suspicious API calls.','Identified the user who changed the security group.'],
+ tools:'AWS CloudTrail · Amazon S3 · Amazon Athena',role:'Ran the investigation end to end.'},
+'serverless-pipeline':{k:'AWS · re/Start lab · shipped',t:'Event-driven serverless pipeline',
+ p:'Process files the moment they arrive without running a server.',
+ f:['A text file is uploaded to an S3 bucket.','The S3 event notification invokes a Python Lambda function.','Lambda counts the words.','SNS emails the result with the subject "Word Count Result".'],
+ tools:'Amazon S3 · AWS Lambda (Python) · Amazon SNS · IAM role',role:'Built and debugged it, including an invocation error during testing.'},
+'explorer':{k:'GitHub Pages · self-built · live',t:'Explorer course series',
+ p:'I learn best by building, so I turned each topic into an interactive course I can study anywhere and share.',
+ f:['Cloud: IAM, VPC, IaC, Serverless, CI/CD, Cloud Security, Well-Architected, SAA.','Languages and tools: Linux, Python, Go, SQL, Bash, Git, TypeScript, Ruby, HTTP and APIs.','Automation and AI: n8n and Claude Code.','All are linked from one learning hub.'],
+ tools:'HTML · CSS · JavaScript · GitHub Pages',role:'Built all 19 courses. The interactive framework is inspired by Protocol Explorer.',l:[['Open the learning hub','https://rmctech-ai.github.io'],['GitHub profile','https://github.com/rmctech-ai']]},
+'saa-explorer':{k:'GitHub Pages · self-built · live',t:'SAA Explorer',
+ p:'My next certification is AWS Solutions Architect Associate. I built the course I wanted to study from.',
+ f:['Organised by exam domain.','Interactive walk-throughs of architecture choices.','Built to be revisited on any device.'],
+ tools:'HTML · CSS · JavaScript · GitHub Pages',role:'Designed and built it.',l:[['Open SAA Explorer','https://rmctech-ai.github.io/SAA-Explorer']]},
+'city-map':{k:'GitHub Pages · self-built · live',t:'AWS City Map study kit',
+ p:'AWS has hundreds of services. Mapping them onto a city made each one\'s job easier to remember.',
+ f:['Each service is a place in the city with a job to do.','Five design-only system architectures show how services connect.','Used as my reviewer for the CCP exam, which I passed.'],
+ tools:'HTML · CSS · JavaScript · GitHub Pages',role:'Designed and built it.',l:[['View repo','https://github.com/rmctech-ai/aws-city-map']]},
+'claude-projects':{k:'NextWork · completed',t:'Claude foundations and prompt engineering',
+ p:'Hands-on projects to use Claude well and safely in real work.',
+ f:['Got started with Claude Code: setup, models, CLAUDE.md and context.','Built a custom status line with a Node.js script showing session usage.','Compared Claude.ai, Claude Code and Cowork on the same salary dataset.','Prompt engineering for healthcare, with safety constraints and a differential-diagnosis skill.','Prompt engineering for research.'],
+ tools:'Claude Code · Claude.ai · prompt engineering',role:'Completed all five projects.',l:[['Claude Code project','http://learn.nextwork.org/projects/ai-claude-code'],['Guardrails project','http://learn.nextwork.org/projects/claude-code-safety-guardrails'],['AI second brain','http://learn.nextwork.org/projects/ai-second-brain-claude-code']]},
+'crewai':{k:'NextWork · completed',t:'Multi-agent blog writing crew',
+ p:'Explore how several AI agents can split up research and writing.',
+ img:'img/crewai.webp',f:['A researcher agent gathers material on the topic.','A writer agent drafts the post.','An editor agent reviews and polishes it.','I fixed API quota and model-deprecation errors along the way.'],
+ tools:'CrewAI · Gemini API · Python',role:'Built and debugged the crew.'}
+};
+const dlg=document.getElementById('dlg'),body=document.getElementById('dbody'),dk=document.getElementById('dk');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let last=null;
+function openP(id,push){const d=D[id];if(!d)return;
+ dk.textContent=d.k;
+ body.innerHTML=`<h2 id="dt">${esc(d.t)}</h2>${(G[id]&&G[id].length)?`<h3>Screenshots</h3><div class="gal" id="gal">${G[id].map((f,i)=>`<img src="img/g/${f}" alt="${esc(d.t)} screenshot ${i+1}" loading="lazy">`).join('')}</div>${G[id].length>1?`<div class="gnav"><button data-g="-1" aria-label="Previous screenshot">‹</button><button data-g="1" aria-label="Next screenshot">›</button><span>${G[id].length} screenshots · swipe or use the arrows</span></div>`:''}`:(d.img?`<img src="${d.img}" alt="Screenshot of ${esc(d.t)}">`:'')}<h3>The problem</h3><p>${esc(d.p)}</p><h3>How it works</h3><ol class="flow">${d.f.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol><h3>Tools</h3><p>${esc(d.tools)}</p><h3>My role</h3><p>${esc(d.role)}</p>${d.n?`<p class="note">${esc(d.n)}</p>`:''}<div id="wu"></div><div class="dl">${(d.l||[]).map(([a,u])=>`<a href="${u}">${esc(a)} →</a>`).join('')}<a href="https://www.linkedin.com/in/raulcachola">Ask me about this →</a></div>`;
+ if(!dlg.open)dlg.showModal();
+ const gal=document.getElementById('gal');body.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{gal.scrollBy({left:+b.dataset.g*gal.clientWidth*.88,behavior:'smooth'})}));
+ loadWU().then(W=>{const w=W[id],el=document.getElementById('wu');if(!w||!el)return;el.innerHTML='<h3>My write-up'+(w.length>1?'s':'')+'</h3>'+w.map(([t,h])=>'<details class="wu"><summary>'+esc(t)+'</summary><div>'+h+'</div></details>').join('')});body.parentElement.scrollTop=0;
+ if(push!==false)history.replaceState(null,'','#p-'+id);}
+function closeP(){if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search);last&&last.focus()});
+document.getElementById('dx').addEventListener('click',closeP);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeP()});
+cards.forEach(c=>{const go=e=>{if(e.target.closest('a'))return;last=c;openP(c.dataset.id)};c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
+const fromHash=()=>{const h=location.hash;if(h.startsWith('#p-'))openP(h.slice(3),false)};
+addEventListener('hashchange',fromHash);fromHash();
+
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+const L=[['Route 53',.12,.16],['Load balancer',.12,.40],['EC2',.06,.64],['RDS',.20,.86],['S3',.36,.12],['Lambda',.40,.40],['SNS',.34,.66],['CloudWatch',.42,.88],['n8n',.64,.30],['Claude',.86,.16],['GoHighLevel',.90,.44],['HubSpot',.80,.70],['Slack',.62,.82]];
+const E=[[0,1],[1,2],[2,3],[4,5],[5,6],[2,7],[5,7],[5,8],[6,8],[8,9],[8,10],[8,11],[8,12],[3,5],[11,12],[0,4]];
+let pk=E.map((e,i)=>({e:i,t:Math.random(),v:.002+Math.random()*.004,d:Math.random()<.5}));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1;
+function size(){dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+function col(n){return getComputedStyle(r).getPropertyValue(n).trim()}
+function draw(){
+ if(!W)return;const cy=col('--cy'),mg=col('--mg'),ink=col('--ink'),line=col('--line'),pan=col('--panel');
+ ctx.clearRect(0,0,W,H);
+ const P=L.map(([n,x,y])=>[n,20+x*(W-40),20+y*(H-40)]);
+ ctx.lineWidth=1.2;
+ E.forEach(([a,b])=>{ctx.strokeStyle=b>=8||a>=8?mg+'55':cy+'55';ctx.beginPath();ctx.moveTo(P[a][1],P[a][2]);ctx.lineTo(P[b][1],P[b][2]);ctx.stroke()});
+ pk.forEach(p=>{const[a,b]=E[p.e],t=p.d?p.t:1-p.t,x=P[a][1]+(P[b][1]-P[a][1])*t,y=P[a][2]+(P[b][2]-P[a][2])*t,c=(a>=8||b>=8)?mg:cy;ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();ctx.shadowBlur=0});
+ ctx.font='600 13px "IBM Plex Sans",sans-serif';ctx.textBaseline='middle';
+ P.forEach(([n,x,y],i)=>{const w=ctx.measureText(n).width+22,c=i>=8?mg:cy;ctx.fillStyle=pan;ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x-w/2,y-14,w,28,8);ctx.fill();ctx.stroke();ctx.fillStyle=ink;ctx.textAlign='center';ctx.fillText(n,x,y)});
+}
+function tick(){pk.forEach(p=>{p.t+=p.v;if(p.t>1)p.t=0});draw();requestAnimationFrame(tick)}
+const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
+if(!still)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
