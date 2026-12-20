@@ -84,6 +84,33 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:
 </div></div>
 
 <style>
+#creds{padding:56px 0 8px}
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:stretch}
+.me{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.me img.pf{width:132px;height:132px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid var(--cy);box-shadow:0 0 0 6px color-mix(in srgb,var(--cy) 16%,transparent),0 0 30px color-mix(in srgb,var(--cy) 30%,transparent)}
+.me h3{font-size:22px}.me p{color:var(--mute);margin:6px 0 0;font-size:15px}
+.badges{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.badges figure{margin:0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.badges img{height:76px;width:auto;flex:none}.badges b{display:block;color:var(--ink);font-size:15px}
+.cc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px;align-items:center}
+.certb{border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:#fff;cursor:zoom-in;display:block;width:100%}
+.certb img{display:block;width:100%;height:auto}
+.cc b{font-family:"Chakra Petch";font-size:18px;display:block}.cc span{color:var(--mute);font-size:14px;display:block;margin-top:4px}
+.cc code{font:13px ui-monospace,monospace;color:var(--cy);word-break:break-all}
+.cc a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(max-width:900px){.cg,.cc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.me{grid-template-columns:minmax(0,1fr);justify-items:start}.badges{grid-template-columns:minmax(0,1fr)}}
+#zoom{border:0;padding:0;background:transparent;max-width:min(1100px,96vw)}#zoom::backdrop{background:#000c}#zoom img{width:100%;border-radius:10px;display:block}
+</style>
+<section id="creds"><div class="wrap"><div class="cg">
+<div class="me"><img class="pf" src="img/cred/raul.webp" alt="Portrait of Raul Cachola"><div><h3>Raul Cachola</h3><p>Junior Cloud Engineer and AI Automation Engineer based in Cagayan Valley, Philippines. Background in technical web support at Concentrix (HostGator account) and freelance AI automation for clients in the US, UK and Australia.</p></div>
+<div class="badges"><figure><img src="img/cred/ccp-badge.webp" alt="AWS Certified Cloud Practitioner badge"><figcaption><b>Cloud Practitioner</b>AWS Certified · Dec 2026</figcaption></figure><figure><img src="img/cred/restart-badge.webp" alt="AWS re/Start Graduate badge"><figcaption><b>re/Start Graduate</b>AWS · Nov 2026</figcaption></figure></div></div>
+<div class="cc"><button class="certb" id="certbtn" aria-label="Enlarge AWS Certified Cloud Practitioner certificate"><img src="img/cred/aws-ccp-cert.webp" alt="AWS Certified Cloud Practitioner certificate for Raul Cachola, issued December 15, 2026"></button>
+<div><b>AWS Certified Cloud Practitioner</b><span>CLF-C02 · Issued Dec 15, 2026 · Valid until Dec 15, 2029</span><span>Validation code: <code>d23411ad39ad4508a23cba488898f522</code></span><a href="https://aws.amazon.com/verification">Verify on AWS →</a><span>Next: AWS Solutions Architect Associate</span></div></div>
+</div></div></section>
+<dialog id="zoom" aria-label="AWS certificate"><img src="img/cred/aws-ccp-cert.webp" alt="AWS Certified Cloud Practitioner certificate, enlarged"></dialog>
+
+
+<style>
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .bar button{background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
 .bar button[aria-pressed=true]{color:var(--bg);background:var(--cy);border-color:var(--cy)}
@@ -281,6 +308,7 @@ dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
 const r=document.documentElement,tb=document.getElementById('theme');
 const setT=t=>{r.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('rc-theme',t)}catch(e){}};
 let t='dark';try{t=localStorage.getItem('rc-theme')||'dark'}catch(e){}
+{const z=document.getElementById('zoom');document.getElementById('certbtn').addEventListener('click',()=>z.showModal());z.addEventListener('click',()=>z.close())}
 setT(t);tb.addEventListener('click',()=>{setT(r.dataset.theme==='dark'?'light':'dark');draw()});
 
 const cards=[...document.querySelectorAll('.card[data-id]')];
