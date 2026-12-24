@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:
 
 <style>
 .hero{padding:56px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:99px;padding:4px 12px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:p 2s infinite}
 @keyframes p{50%{opacity:.35}}
@@ -90,14 +90,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:
 <h1 class="rise" style="--i:1">Raul Cachola<br>builds <em class="sh">cloud</em> systems that <em class="sh">automate</em> work.</h1>
 <p class="role rise" style="--i:2"><span class="rot" id="rot" aria-live="off">Junior Cloud Engineer</span><span class="cur" aria-hidden="true"></span></p>
 <p class="rise" style="--i:3">AWS Certified Cloud Practitioner and AWS re/Start graduate. I combine hands-on AWS (VPC, EC2, RDS, Lambda, CloudFormation) with two years of client AI automation in n8n, GoHighLevel, HubSpot and Claude, and I'm heading toward cloud security and solutions architecture.</p>
-<div class="chips rise" style="--i:4">
-<div class="chip"><b>AWS Certified Cloud Practitioner</b>CLF-C02 · Dec 2026</div>
-<div class="chip"><b>AWS re/Start Graduate</b>Nov 2026</div>
-<div class="chip"><b>Technical support background</b>Concentrix · HostGator account</div>
-</div>
 <div class="cta rise" style="--i:5"><a class="p" href="#cloud">Cloud projects</a><a class="s" href="#ai-eng">AI projects</a><a class="s" href="#automation">Automation projects</a><a class="s" href="https://www.linkedin.com/in/raulcachola">LinkedIn</a><a class="s" href="https://github.com/rmctech-ai">GitHub</a></div>
 </div>
-<div class="viz rise" style="--i:2"><div class="views" role="group" aria-label="Choose a view"><button data-v="0" aria-pressed="true">My stack</button><button data-v="1" aria-pressed="false">AI &amp; automation</button><button data-v="2" aria-pressed="false">Hosting → Cloud</button><button data-v="3" aria-pressed="false">Learning next</button></div><canvas id="net" role="img" aria-label="Animated network of the services I work with: Route 53, load balancer, EC2, RDS, S3, Lambda, SNS and CloudWatch on the cloud side, connected to n8n, Claude, GoHighLevel, HubSpot and Slack on the automation side"></canvas><small id="tip">Hover or tap a service to see where I've used it</small><div class="vleg" id="vleg"></div></div>
+<div class="hcred rise" style="--i:2"><div class="me"><img class="pf" src="img/cred/raul.webp" alt="Portrait of Raul Cachola"><div><h3>Raul Cachola</h3><p>Junior Cloud Engineer and AI Automation Engineer based in Cagayan Valley, Philippines. Background in technical web support at Concentrix (HostGator account) and freelance AI automation for clients in the US, UK and Australia.</p></div>
+<div class="badges"><figure><img src="img/cred/ccp-badge.webp" alt="AWS Certified Cloud Practitioner badge"><figcaption><b>Cloud Practitioner</b>AWS Certified · Dec 2026</figcaption></figure><figure><img src="img/cred/restart-badge.webp" alt="AWS re/Start Graduate badge"><figcaption><b>re/Start Graduate</b>AWS · Nov 2026</figcaption></figure></div></div>
+<div class="cc"><button class="certb" id="certbtn" aria-label="Enlarge AWS Certified Cloud Practitioner certificate"><img src="img/cred/aws-ccp-cert.webp" alt="AWS Certified Cloud Practitioner certificate for Raul Cachola, issued December 15, 2026"></button>
+<div><b>AWS Certified Cloud Practitioner</b><span>CLF-C02 · Issued Dec 15, 2026 · Valid until Dec 15, 2029</span><span>Validation code: <code>d23411ad39ad4508a23cba488898f522</code></span><a href="https://aws.amazon.com/verification">Verify on AWS →</a><span>Next: AWS Solutions Architect Associate</span></div></div>
+</div>
 </div></header>
 
 <style>
@@ -130,14 +129,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:
 .cc a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media(max-width:900px){.cg,.cc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.me{grid-template-columns:minmax(0,1fr);justify-items:start}.badges{grid-template-columns:minmax(0,1fr)}}
+
+.hcred{display:grid;gap:14px}
+.hcred .me{padding:20px}.hcred .me img.pf{width:120px;height:120px}
+.hcred .cc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px}
+#vcard{position:absolute;right:14px;top:60px;width:min(300px,calc(100% - 28px));z-index:3;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);border:1px solid var(--kc,var(--cy));border-radius:14px;padding:14px 16px;box-shadow:0 0 28px color-mix(in srgb,var(--kc,var(--cy)) 30%,transparent);opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
+#vcard.lft{right:auto;left:14px}#vcard.on{opacity:1;transform:none;pointer-events:auto}
+#vcard span{font:700 10px "IBM Plex Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--kc)}#vcard b{display:block;font-size:18px;margin:4px 0 6px;color:var(--ink)}#vcard p{margin:0 0 10px;font-size:14px;color:var(--mute);line-height:1.5}
+#vcard [data-go]{background:var(--kc);color:#fff;border:0;border-radius:99px;padding:8px 14px;font:600 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+#vcard .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer}
+#stack{padding:40px 0 20px}#stack .viz{max-width:1100px;margin:0 auto}#stack #net{height:580px}
+@media(max-width:600px){#stack #net{height:640px}}
 #zoom{border:0;padding:0;background:transparent;max-width:min(1100px,96vw)}#zoom::backdrop{background:#000c}#zoom img{width:100%;border-radius:10px;display:block}
 </style>
-<section id="creds"><div class="wrap"><div class="cg">
-<div class="me"><img class="pf" src="img/cred/raul.webp" alt="Portrait of Raul Cachola"><div><h3>Raul Cachola</h3><p>Junior Cloud Engineer and AI Automation Engineer based in Cagayan Valley, Philippines. Background in technical web support at Concentrix (HostGator account) and freelance AI automation for clients in the US, UK and Australia.</p></div>
-<div class="badges"><figure><img src="img/cred/ccp-badge.webp" alt="AWS Certified Cloud Practitioner badge"><figcaption><b>Cloud Practitioner</b>AWS Certified · Dec 2026</figcaption></figure><figure><img src="img/cred/restart-badge.webp" alt="AWS re/Start Graduate badge"><figcaption><b>re/Start Graduate</b>AWS · Nov 2026</figcaption></figure></div></div>
-<div class="cc"><button class="certb" id="certbtn" aria-label="Enlarge AWS Certified Cloud Practitioner certificate"><img src="img/cred/aws-ccp-cert.webp" alt="AWS Certified Cloud Practitioner certificate for Raul Cachola, issued December 15, 2026"></button>
-<div><b>AWS Certified Cloud Practitioner</b><span>CLF-C02 · Issued Dec 15, 2026 · Valid until Dec 15, 2029</span><span>Validation code: <code>d23411ad39ad4508a23cba488898f522</code></span><a href="https://aws.amazon.com/verification">Verify on AWS →</a><span>Next: AWS Solutions Architect Associate</span></div></div>
-</div></div></section>
+<section id="stack"><div class="wrap">
+<h2>Explore my stack</h2>
+<p class="lede">Three live views of what I work with: my cloud and automation stack (with what I'm building next), my AI toolkit orbiting n8n, and how my web hosting background maps to AWS. Click any service to see where I've used it.</p>
+<div class="viz"><div class="views" role="group" aria-label="Choose a view"><button data-v="0" aria-pressed="true">My stack</button><button data-v="1" aria-pressed="false">AI &amp; automation</button><button data-v="2" aria-pressed="false">Hosting → Cloud</button></div><canvas id="net" role="img" aria-label="Animated network of the services I work with: Route 53, load balancer, EC2, RDS, S3, Lambda, SNS and CloudWatch on the cloud side, connected to n8n, Claude, GoHighLevel, HubSpot and Slack on the automation side"></canvas><small id="tip">Hover or tap a service to see where I've used it</small><div class="vleg" id="vleg"></div><div id="vcard" role="dialog" aria-live="polite"></div></div>
+</div></section>
 <dialog id="zoom" aria-label="AWS certificate"><img src="img/cred/aws-ccp-cert.webp" alt="AWS Certified Cloud Practitioner certificate, enlarged"></dialog>
 
 
@@ -498,64 +507,74 @@ const ND=[
 ['s3','S3','aws','Static website, file sharing, versioning, VPC endpoint'],['lambda','Lambda','aws','S3-triggered word counter, scheduled report'],['sns','SNS','aws','Email alerts from Lambda and S3 events'],['docker','Docker','aws','Containerised a RAG API and published it to Docker Hub'],
 ['cf','CloudFront','aws','AWS content delivery for websites (studied for CCP)'],['ssm','Systems Manager','aws','Fleet Manager, Run Command, Parameter Store and Session Manager in a re/Start lab'],['acm','ACM','aws','AWS Certificate Manager: free SSL certs (studied for CCP)'],['ses','SES','aws','AWS email sending (planned for my workflows)'],
 ['n8n','n8n','auto','Orchestrates all my client workflows'],['claude','Claude','ai','AI agent for lead scoring and chat'],['ghl','GoHighLevel','auto','Pipelines and client CRM automation'],['hubspot','HubSpot','auto','Contact sync and lead scoring'],['slack','Slack','auto','Alerts from my automations'],
-['whm','WHM','host','HostGator: server and reseller account administration'],['ftp','FTP','host','HostGator: file uploads and site migrations over FTP'],['wp','WordPress','host','HostGator: installs, migrations, plugin and site errors'],['cpanel','cPanel','host','HostGator: the hosting control panel customers used'],['ssh','Linux server + SSH','host','HostGator: server access, file permissions, logs and troubleshooting'],['dns','DNS zones','host','HostGator: A, CNAME and nameserver changes'],['mysql','MySQL','host','HostGator: databases behind WordPress sites'],['ssl','SSL certs','host','HostGator: installing and fixing SSL certificates'],['mail','Email (MX, SPF)','host','HostGator: mailboxes, MX, SPF and delivery issues'],
+['hg','HostGator support','host','Concentrix, 2021–2023: technical web support for HostGator hosting customers'],['whm','WHM','host','HostGator: server and reseller account administration'],['ftp','FTP','host','HostGator: file uploads and site migrations over FTP'],['wp','WordPress','host','HostGator: installs, migrations, plugin and site errors'],['cpanel','cPanel','host','HostGator: the hosting control panel customers used'],['ssh','Linux server + SSH','host','HostGator: server access, file permissions, logs and troubleshooting'],['dns','DNS zones','host','HostGator: A, CNAME and nameserver changes'],['mysql','MySQL','host','HostGator: databases behind WordPress sites'],['ssl','SSL certs','host','HostGator: installing and fixing SSL certificates'],['mail','Email (MX, SPF)','host','HostGator: mailboxes, MX, SPF and delivery issues'],
 ['zap','Zapier','auto','Client work: content repurposing engine and form-to-CRM zaps'],['make','Make','auto','Client work: smart budget routing for leads and ConvertKit tracking'],['agent','AI Agents','ai','Agents with tools and memory: e-commerce chat assistant, CrewAI multi-agent crew'],['rag','RAG','ai','Built a RAG API with FastAPI, ChromaDB and a local Ollama model'],['emb','Embeddings','ai','Created embeddings so my RAG API can search documents by meaning'],['vdb','Vector DB','ai','ChromaDB for persistent vector storage in my RAG API'],['mcp','MCP','ai','Connected Claude Code to Supabase and Paper through MCP servers'],['dbs','Databases','auto','Supabase Postgres, MySQL/RDS and DynamoDB (planned) in my projects'],['lc','LangChain','next','Learning next: n8n AI nodes are built on it; next I build with it directly'],['lg','LangGraph','next','Learning next: planned for my agentic RAG project'],['tf','Terraform','next','Learning next: infrastructure as code beyond CloudFormation'],['ecs','ECS / Fargate','next','Learning next: running containers on AWS'],['eks','EKS','next','Learning next: Kubernetes on AWS'],['gha','GitHub Actions','next','Learning next: CI/CD pipelines that deploy automatically']];
 const V=[
- {name:'My stack',cap:"Hover or tap a service to see where I've used it",leg:[['aws','AWS'],['auto','Automation']],
-  p:{r53:[.10,.22],elb:[.10,.44],ec2:[.10,.66],rds:[.10,.88],vpc:[.30,.22],iam:[.30,.44],cfn:[.30,.66],cw:[.30,.88],s3:[.49,.22],lambda:[.49,.44],sns:[.49,.66],docker:[.49,.88],n8n:[.70,.46],claude:[.90,.22],ghl:[.90,.52],hubspot:[.88,.82],slack:[.68,.86]},
-  e:[['r53','elb'],['elb','ec2'],['ec2','rds'],['cfn','vpc'],['cfn','ec2'],['vpc','ec2'],['iam','lambda'],['s3','lambda'],['lambda','sns'],['cw','ec2'],['cw','lambda'],['lambda','n8n'],['sns','n8n'],['docker','n8n'],['n8n','claude'],['n8n','ghl'],['n8n','hubspot'],['n8n','slack'],['hubspot','slack']]},
+ {name:'My stack',cap:"Click a service to see where I've used it. Dashed ones are what I'm building next",leg:[['aws','AWS'],['auto','Automation'],['next','Building next']],
+  p:{r53:[.07,.10],elb:[.07,.32],ec2:[.07,.54],rds:[.07,.76],vpc:[.24,.10],iam:[.24,.32],cfn:[.24,.54],cw:[.24,.76],s3:[.41,.10],lambda:[.41,.32],sns:[.41,.54],docker:[.41,.76],n8n:[.68,.40],claude:[.90,.10],ghl:[.92,.40],hubspot:[.88,.68],slack:[.64,.68],tf:[.15,.96],gha:[.31,.96],ecs:[.47,.96],eks:[.62,.96],lc:[.80,.96],lg:[.94,.96]},
+  pm:{tf:[.13,.87],gha:[.45,.87],ecs:[.80,.87],eks:[.13,1],lc:[.45,1],lg:[.80,1]},
+  e:[['r53','elb'],['elb','ec2'],['ec2','rds'],['cfn','vpc'],['cfn','ec2'],['vpc','ec2'],['iam','lambda'],['s3','lambda'],['lambda','sns'],['cw','ec2'],['cw','lambda'],['lambda','n8n'],['sns','n8n'],['docker','n8n'],['n8n','claude'],['n8n','ghl'],['n8n','hubspot'],['n8n','slack'],['hubspot','slack'],['cfn','tf'],['tf','gha'],['gha','ecs'],['docker','ecs'],['ecs','eks'],['claude','lc'],['lc','lg']]},
  {name:'AI & automation',orbit:1,cap:'My AI and automation toolkit, orbiting n8n. Hover to pause and read',leg:[['ai','AI'],['auto','Automation'],['next','Learning next']],
   center:'n8n',inner:['claude','agent','rag','emb','vdb','mcp'],outer:['zap','make','ghl','hubspot','dbs','slack','lc','lg'],
   e:[['n8n','claude'],['n8n','agent'],['n8n','rag'],['n8n','emb'],['n8n','vdb'],['n8n','mcp'],['agent','claude'],['rag','emb'],['emb','vdb'],['n8n','ghl'],['n8n','hubspot'],['n8n','slack'],['n8n','dbs'],['n8n','zap'],['n8n','make'],['n8n','lc'],['n8n','lg']]},
- {name:'Hosting → Cloud',cap:'Where I started: HostGator hosting support, and what each tool becomes on AWS',leg:[['host','HostGator days'],['aws','On AWS']],
-  p:{wp:[.15,.10],cpanel:[.15,.20],whm:[.15,.30],ssh:[.15,.40],ftp:[.15,.50],dns:[.15,.60],mysql:[.15,.70],ssl:[.15,.80],mail:[.15,.90],cf:[.83,.10],cfn:[.83,.20],ssm:[.83,.30],ec2:[.83,.40],s3:[.83,.50],r53:[.83,.60],rds:[.83,.70],acm:[.83,.80],ses:[.83,.90]},
-  e:[['wp','cf'],['cpanel','cfn'],['whm','ssm'],['ssh','ec2'],['ftp','s3'],['dns','r53'],['mysql','rds'],['ssl','acm'],['mail','ses']],arrow:1},
- {name:'Learning next',cap:'What I am building toward: the tools cloud and AI job posts ask for most',leg:[['aws','Built with'],['next','Learning next']],
-  p:{cfn:[.10,.18],tf:[.36,.18],docker:[.10,.50],ecs:[.36,.50],eks:[.60,.50],ec2:[.10,.84],gha:[.36,.84],agent:[.84,.18],lc:[.84,.50],lg:[.84,.84]},
-  e:[['cfn','tf'],['docker','ecs'],['ecs','eks'],['gha','ecs'],['ec2','ecs'],['tf','eks'],['agent','lc'],['lc','lg']]}];
+ {name:'Hosting → Cloud',mind:1,center:'hg',cap:'Where I started: HostGator hosting support, and what each tool becomes on AWS. Click any branch',leg:[['host','HostGator days'],['aws','On AWS']],
+  br:[['wp','cf'],['cpanel','cfn'],['whm','ssm'],['ssh','ec2'],['ftp','s3'],['dns','r53'],['mysql','rds'],['ssl','acm'],['mail','ses']],
+  e:[['hg','wp'],['hg','cpanel'],['hg','whm'],['hg','ssh'],['hg','ftp'],['hg','dns'],['hg','mysql'],['hg','ssl'],['hg','mail'],['wp','cf'],['cpanel','cfn'],['whm','ssm'],['ssh','ec2'],['ftp','s3'],['dns','r53'],['mysql','rds'],['ssl','acm'],['mail','ses']],arrow:1}];
 const N=ND.map(([id,n,k,u])=>({id,n,k,u,x:.5,y:.5,a:0,ph:Math.random()*6.28,pulse:0}));const byId=Object.fromEntries(N.map(n=>[n.id,n]));
-let view=0,auto=!still,pk=[],W=0,H=0,dpr=1,mx=-1,my=-1,hov=null,vis=true,time=0,vt0=0;
+let view=0,auto=!still,pk=[],W=0,H=0,dpr=1,mx=-1,my=-1,hovG=null,sel=null,vis=true,time=0,vt0=0;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function setView(v,user){view=v;if(V[v].orbit)V[v].p=orbit(V[v]);if(user)auto=false;pk=[];document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));
+function setView(v,user){view=v;sel=null;vcard.classList.remove('on');if(V[v].orbit)V[v].p=orbit(V[v]);if(V[v].mind)V[v].p=mind(V[v]);if(user)auto=false;pk=[];document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));
  tip.textContent=V[v].cap;tip.classList.remove('on');hov=null;vleg.innerHTML=V[v].leg.map(([k,l])=>`<span><i style="background:${cc(k)}"></i>${l}</span>`).join('');
- N.forEach(n=>{const p=V[v].p[n.id];if(p&&n.a<.05&&!still){n.x=p[0]+(n.k==='host'?-.15:n.k==='next'?0:0)+(Math.random()-.5)*.05;n.y=p[1]+.06}if(still&&p){n.x=p[0];n.y=p[1];n.a=1}if(still&&!p)n.a=0});
+ N.forEach(n=>{const p=(sm()&&V[v].pm&&V[v].pm[n.id])||V[v].p[n.id];if(p&&n.a<.05&&!still){n.x=p[0]+(V[v].mind?(.5-p[0])*.9:0)+(Math.random()-.5)*.05;n.y=p[1]+(V[v].mind?(.5-p[1])*.9:.06)}if(still&&p){n.x=p[0];n.y=p[1];n.a=1}if(still&&!p)n.a=0});
  vt0=time;if(still)draw()}
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>setView(+b.dataset.v,true));
 const cc=k=>{const c=KC[k];return c.startsWith('--')?getComputedStyle(r).getPropertyValue(c).trim():c};
 const spawn=()=>{const es=V[view].e,e=es[Math.random()*es.length|0],dir=V[view].arrow?true:Math.random()<.5;pk.push({a:dir?e[0]:e[1],b:dir?e[1]:e[0],t:0,v:.006+Math.random()*.006})};
 function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-function pos(n){const px=mx<0?0:(mx/W-.5)*-8,py=my<0?0:(my/H-.5)*-6,top=52;return[24+n.x*(W-48)+Math.sin(time*.0007+n.ph)*3+px,top+n.y*(H-top-40)+Math.cos(time*.0009+n.ph)*3+py]}
+const sm=()=>W<600,TOP=()=>sm()?96:52,BOT=()=>sm()?118:40;
+const SL={hg:'HostGator',ssh:'Linux + SSH',mail:'Email',ssm:'Systems Mgr',elb:'ELB',cfn:'CloudForm.',cw:'CloudWatch',gha:'GH Actions',ecs:'ECS',ghl:'GHL',lc:'LangChain',lg:'LangGraph',hubspot:'HubSpot',cf:'CloudFront',dns:'DNS',ssl:'SSL',cpanel:'cPanel'};const lab=n=>sm()&&SL[n.id]?SL[n.id]:n.n;
+function pos(n){const px=mx<0?0:(mx/W-.5)*-8,py=my<0?0:(my/H-.5)*-6,top=TOP(),sx=sm()?14:24;return[sx+n.x*(W-2*sx)+Math.sin(time*.0007+n.ph)*3+px,top+n.y*(H-top-BOT())+Math.cos(time*.0009+n.ph)*3+py]}
 function ctrl(p,q,k){const mxp=(p[0]+q[0])/2,myp=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];return[mxp-dy*k,myp+dx*k]}
 function qpt(p,c,q,t){const u=1-t;return[u*u*p[0]+2*u*t*c[0]+t*t*q[0],u*u*p[1]+2*u*t*c[1]+t*t*q[1]]}
 function rgba(c,a){if(c.startsWith('#')){const h=c.length===4?c.replace(/./g,(m,i)=>i?m+m:m):c;const n=parseInt(h.slice(1),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}return c}
-function draw(){if(!W)return;const ink=getComputedStyle(r).getPropertyValue('--ink').trim(),pan=getComputedStyle(r).getPropertyValue('--panel').trim();
- ctx.clearRect(0,0,W,H);const P={};N.forEach(n=>{if(n.a>.01)P[n.id]=pos(n)});const vw=V[view],curv=vw.arrow||vw.orbit?0:.12;
- if(vw.orbit){const cx=24+.5*(W-48),cyy=52+.5*(H-92);ctx.setLineDash([3,7]);ctx.lineWidth=1;[[.25,.27,'ai'],[.43,.43,'auto']].forEach(([rx,ry,k])=>{ctx.strokeStyle=rgba(cc(k),.28);ctx.beginPath();ctx.ellipse(cx,cyy,rx*(W-48),ry*(H-92),0,0,6.283);ctx.stroke()});ctx.setLineDash([]);const g=ctx.createRadialGradient(cx,cyy,0,cx,cyy,90);g.addColorStop(0,rgba(cc('auto'),.22));g.addColorStop(1,rgba(cc('auto'),0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cyy,90,0,6.283);ctx.fill()}
+function draw(){if(!W)return;const hov=hovG||sel;const ink=getComputedStyle(r).getPropertyValue('--ink').trim(),pan=getComputedStyle(r).getPropertyValue('--panel').trim();
+ ctx.clearRect(0,0,W,H);const P={};N.forEach(n=>{if(n.a>.01)P[n.id]=pos(n)});const vw=V[view],curv=vw.mind?.1:vw.arrow||vw.orbit?0:.12;
+ if(vw.orbit){const sx=sm()?14:24,cx=sx+.5*(W-2*sx),cyy=TOP()+.5*(H-TOP()-BOT()),RW=W-2*sx,RH=H-TOP()-BOT();ctx.setLineDash([3,7]);ctx.lineWidth=1;[[.25,.27,'ai'],[.43,.43,'auto']].forEach(([rx,ry,k])=>{ctx.strokeStyle=rgba(cc(k),.28);ctx.beginPath();ctx.ellipse(cx,cyy,rx*RW,ry*RH,0,0,6.283);ctx.stroke()});ctx.setLineDash([]);const g=ctx.createRadialGradient(cx,cyy,0,cx,cyy,90);g.addColorStop(0,rgba(cc('auto'),.22));g.addColorStop(1,rgba(cc('auto'),0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cyy,90,0,6.283);ctx.fill()}
+ if(vw.mind){const sx=sm()?14:24,cx=sx+.5*(W-2*sx),cyy=TOP()+.5*(H-TOP()-BOT()),RW=W-2*sx,RH=H-TOP()-BOT();ctx.setLineDash([3,8]);ctx.lineWidth=1;[[sm()?.21:.25,.27,'host'],[sm()?.36:.44,.46,'aws']].forEach(([rx,ry,k])=>{ctx.strokeStyle=rgba(cc(k),.22);ctx.beginPath();ctx.ellipse(cx,cyy,rx*RW,ry*RH,0,0,6.283);ctx.stroke()});ctx.setLineDash([]);const rr=80+Math.sin(time*.002)*10,g=ctx.createRadialGradient(cx,cyy,0,cx,cyy,rr);g.addColorStop(0,rgba(cc('host'),.25));g.addColorStop(1,rgba(cc('host'),0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cyy,rr,0,6.283);ctx.fill()}
  const linked=new Set();if(hov)vw.e.forEach(([a,b])=>{if(a===hov||b===hov){linked.add(a);linked.add(b)}});
  if(vw.arrow){ctx.font='600 12px "IBM Plex Sans",sans-serif';ctx.textAlign='center';ctx.fillStyle=rgba(cc('host'),.0)}
  vw.e.forEach(([a,b])=>{if(!P[a]||!P[b])return;const A=byId[a],B=byId[b],al=Math.min(A.a,B.a),on=!hov||a===hov||b===hov,c=cc(B.k==='next'||A.k==='next'?'next':(A.k==='ai'||B.k==='ai')?'ai':(A.k==='auto'||B.k==='auto')?'auto':A.k==='host'?'host':'aws'),k=ctrl(P[a],P[b],curv);
-  const fa=vw.orbit&&vw.outer.includes(b)?.18:.42;ctx.strokeStyle=rgba(c,al*(on?(hov?.9:fa):.08));ctx.lineWidth=on&&hov?2.2:1.4;ctx.setLineDash(A.k==='next'||B.k==='next'?[5,5]:[]);ctx.beginPath();ctx.moveTo(...P[a]);ctx.quadraticCurveTo(k[0],k[1],...P[b]);ctx.stroke();ctx.setLineDash([]);
-  if(vw.arrow){const e=P[b],ang=Math.atan2(e[1]-k[1],e[0]-k[0]),w=ctx.measureText(B.n).width/2+22,tx=e[0]-Math.cos(ang)*w,ty=e[1]-Math.sin(ang)*w;ctx.fillStyle=rgba(c,al*(on?.8:.15));ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx-9*Math.cos(ang-.45),ty-9*Math.sin(ang-.45));ctx.lineTo(tx-9*Math.cos(ang+.45),ty-9*Math.sin(ang+.45));ctx.fill()}});
- if(vw.arrow){ctx.font='700 12px "IBM Plex Sans",sans-serif';ctx.textAlign='center';ctx.fillStyle=rgba(cc('host'),.75*Math.min(1,(time-vt0)/600));ctx.fillText('BECOMES ON AWS  →',W*.485,66)}
+  const fa=vw.orbit&&vw.outer.includes(b)?.18:.42;ctx.strokeStyle=rgba(c,al*(on?(hov?.9:fa):.08));ctx.lineWidth=(vw.mind&&a===vw.center?2.4:1.4)+(on&&hov?.8:0);ctx.setLineDash(A.k==='next'||B.k==='next'?[5,5]:[]);ctx.beginPath();ctx.moveTo(...P[a]);ctx.quadraticCurveTo(k[0],k[1],...P[b]);ctx.stroke();ctx.setLineDash([]);
+  if(vw.arrow&&!(vw.mind&&a===vw.center)){const e=P[b],ang=Math.atan2(e[1]-k[1],e[0]-k[0]),hw=ctx.measureText(lab(B)).width/2+(sm()?10:16),w=Math.min(hw/Math.max(.01,Math.abs(Math.cos(ang))),18/Math.max(.01,Math.abs(Math.sin(ang))))+3,tx=e[0]-Math.cos(ang)*w,ty=e[1]-Math.sin(ang)*w;ctx.fillStyle=rgba(c,al*(on?.8:.15));ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx-9*Math.cos(ang-.45),ty-9*Math.sin(ang-.45));ctx.lineTo(tx-9*Math.cos(ang+.45),ty-9*Math.sin(ang+.45));ctx.fill()}});
+ if(vw.arrow){ctx.font='700 12px "IBM Plex Sans",sans-serif';ctx.textAlign='center';ctx.fillStyle=rgba(cc('host'),.75*Math.min(1,(time-vt0)/600));}
  pk.forEach(p=>{if(!P[p.a]||!P[p.b])return;const A=byId[p.a],B=byId[p.b],k=ctrl(P[p.a],P[p.b],curv),c=cc(B.k==='next'?'next':(A.k==='ai'||B.k==='ai')?'ai':(A.k==='auto'||B.k==='auto')?'auto':A.k==='host'?'host':'aws'),dim=hov&&!(p.a===hov||p.b===hov);
   for(let j=6;j>=0;j--){const tt=Math.max(0,ease(p.t)-j*.025),pt=qpt(P[p.a],k,P[p.b],tt);ctx.fillStyle=rgba(c,(dim?.15:1)*(1-j/7)*.9*Math.min(A.a,B.a));ctx.beginPath();ctx.arc(pt[0],pt[1],j?2.6-j*.25:3.4,0,7);ctx.fill()}});
  ctx.font='600 13px "IBM Plex Sans",sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
- N.forEach(n=>{if(!P[n.id])return;const hub=vw.orbit&&n.id===vw.center;ctx.font=hub?'700 17px "IBM Plex Sans",sans-serif':'600 13px "IBM Plex Sans",sans-serif';const[x,y]=P[n.id],w=ctx.measureText(n.n).width+(hub?40:24),c=cc(n.k),on=!hov||linked.has(n.id)||hov===n.id,big=hov===n.id;
-  if(n.pulse>.02){ctx.strokeStyle=rgba(c,n.pulse*.6*n.a);ctx.lineWidth=2;const g=6*(1-n.pulse);ctx.beginPath();ctx.roundRect(x-w/2-g-2,y-16-g,w+2*g+4,32+2*g,11);ctx.stroke()}
+ N.forEach(n=>{if(!P[n.id])return;const hub=(vw.orbit||vw.mind)&&n.id===vw.center;const fs=sm()?11:13,L=lab(n);ctx.font=hub?`700 ${sm()?13:17}px "IBM Plex Sans",sans-serif`:`600 ${fs}px "IBM Plex Sans",sans-serif`;const[x,y]=P[n.id],w=ctx.measureText(L).width+(hub?(sm()?24:40):(sm()?14:24)),hh=hub?(sm()?32:40):(sm()?22:28),c=cc(n.k),on=!hov||linked.has(n.id)||hov===n.id,big=hov===n.id;
+  if(n.pulse>.02){ctx.strokeStyle=rgba(c,n.pulse*.6*n.a);ctx.lineWidth=2;const g=6*(1-n.pulse);ctx.beginPath();ctx.roundRect(x-w/2-g-2,y-hh/2-2-g,w+2*g+4,hh+4+2*g,11);ctx.stroke()}
   ctx.globalAlpha=n.a*(on?1:.3);ctx.shadowColor=c;ctx.shadowBlur=big?22:8+n.pulse*14;ctx.fillStyle=pan;ctx.strokeStyle=c;ctx.lineWidth=big?2.2:1.5;ctx.setLineDash(n.k==='next'?[5,4]:[]);
-  const hh=hub?40:28;ctx.beginPath();ctx.roundRect(x-w/2,y-hh/2,w,hh,hub?12:8);ctx.fill();ctx.shadowBlur=0;ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=ink;ctx.fillText(n.n,x,y);
-  if(n.k==='next'){ctx.font='700 9px "IBM Plex Sans",sans-serif';ctx.fillStyle=c;ctx.fillText('LEARNING NEXT',x,y-21);ctx.font='600 13px "IBM Plex Sans",sans-serif'}
+  ctx.beginPath();ctx.roundRect(x-w/2,y-hh/2,w,hh,hub?12:8);ctx.fill();ctx.shadowBlur=0;ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=ink;ctx.fillText(L,x,y);
+  
   ctx.globalAlpha=1});
 }
+let mindT=0;function mind(vw){const T={},n=vw.br.length,sw=Math.sin(mindT)*.07;T[vw.center]=[.5,.5];vw.br.forEach(([h,a],i)=>{const g=-1.571+i/n*6.283+sw,br=1+Math.sin(mindT*1.7+i)*.03;const k1=W<600?.21:.25,k2=W<600?.36:.44;T[h]=[.5+k1*br*Math.cos(g),.5+.27*br*Math.sin(g)];const g2=g+Math.sin(mindT*1.3+i*.7)*.04;T[a]=[.5+k2*Math.cos(g2),.5+.46*Math.sin(g2)]});return T}
 let orbT=0;function orbit(vw){const T={},cx=.5,cy=.5;T[vw.center]=[cx,cy];vw.inner.forEach((id,i)=>{const a=orbT+i/vw.inner.length*6.283;T[id]=[cx+.25*Math.cos(a),cy+.27*Math.sin(a)]});vw.outer.forEach((id,i)=>{const a=-orbT*.7+i/vw.outer.length*6.283+.3;T[id]=[cx+.43*Math.cos(a),cy+.43*Math.sin(a)]});return T}
-function step(){const vw=V[view];if(vw.orbit){if(!hov)orbT+=.0016;vw.p=orbit(vw)}N.forEach(n=>{const p=vw.p[n.id];if(p){n.x+=(p[0]-n.x)*.07;n.y+=(p[1]-n.y)*.07;n.a+=(1-n.a)*.07}else{n.a*=.85}});
+function step(){const vw=V[view];if(vw.orbit){if(!hovG&&!sel)orbT+=.0016;vw.p=orbit(vw)}if(vw.mind){if(!hovG&&!sel)mindT+=.006;vw.p=mind(vw)}N.forEach(n=>{const p=(sm()&&vw.pm&&vw.pm[n.id])||vw.p[n.id];if(p){n.x+=(p[0]-n.x)*.07;n.y+=(p[1]-n.y)*.07;n.a+=(1-n.a)*.07}else{n.a*=.85}});
  pk.forEach(p=>{p.t+=p.v;if(p.t>=1){byId[p.b].pulse=1;p.done=true}});pk=pk.filter(p=>!p.done);const want=Math.min(9,vw.e.length+2);if(time-vt0>500)while(pk.length<want)spawn();N.forEach(n=>n.pulse*=.94)}
 function tick(t){time=t;if(vis){step();draw()}if(auto&&time-vt0>11000)setView((view+1)%V.length,false);requestAnimationFrame(tick)}
 function pick(x,y){let best=null,bd=34;N.forEach(n=>{if(n.a<.5)return;const[px,py]=pos(n),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=n.id}});return best}
-function setHov(id){if(id===hov)return;hov=id;if(id){tip.textContent=byId[id].n+': '+byId[id].u;tip.classList.add('on')}else{tip.textContent=V[view].cap;tip.classList.remove('on')}if(still)draw()}
+const LK={"r53": "#labs", "elb": "#labs", "ec2": "#labs", "ssm": "#labs", "rds": "p:aurora", "vpc": "p:aws-networking", "iam": "p:aws-foundations", "cfn": "p:cfn-vpc", "cw": "p:aws-networking", "s3": "p:serverless-pipeline", "lambda": "p:serverless-pipeline", "sns": "p:serverless-pipeline", "docker": "p:rag-docker", "rag": "p:rag-docker", "emb": "p:rag-docker", "vdb": "p:rag-docker", "n8n": "#automation", "claude": "p:lead-agent", "slack": "p:lead-agent", "ghl": "p:repstack", "hubspot": "p:hubspot-sync", "zap": "p:content-engine", "make": "#automation", "agent": "p:ecom-chat", "mcp": "p:paper-mcp", "dbs": "p:quota-pipeline"},KN={aws:'AWS',auto:'Automation',ai:'AI',host:'HostGator days',next:'Building next'};
+const vcard=document.getElementById('vcard');
+function sectionName(h){return{'#labs':'See my AWS labs','#automation':'See my automation projects','#experience':'See my experience','#roadmap':'See my roadmap'}[h]}
+function showCard(id){const n=byId[id],L=LK[id]||(n.k==='host'?'#experience':n.k==='next'?'#roadmap':null);let btn='';
+ if(L){const lab=L.startsWith('p:')?'Open the project →':sectionName(L)+' →';btn=`<button data-go="${L}">${lab}</button>`}
+ vcard.style.setProperty('--kc',cc(n.k));vcard.classList.toggle('lft',n.x>.5);vcard.innerHTML=`<button class="x" aria-label="Close">×</button><span>${KN[n.k]}</span><b>${n.n}</b><p>${n.u}</p>${btn}`;vcard.classList.add('on');
+ vcard.querySelector('.x').onclick=()=>{sel=null;vcard.classList.remove('on');setHov(null)};
+ const g=vcard.querySelector('[data-go]');if(g)g.onclick=()=>{const t=g.dataset.go;if(t.startsWith('p:'))openP(t.slice(2),true);else document.querySelector(t).scrollIntoView({behavior:'smooth'})}}
+function setHov(id){if(id===hovG)return;hovG=id;cv.style.cursor=id?'pointer':'default';const f=id||sel;if(f){tip.textContent=byId[f].n+': '+byId[f].u;tip.classList.add('on')}else{tip.textContent=V[view].cap;tip.classList.remove('on')}if(still)draw()}
 cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;setHov(pick(mx,my))});
 cv.addEventListener('pointerleave',()=>{mx=my=-1;setHov(null)});
-cv.addEventListener('pointerdown',e=>{auto=false;const b=cv.getBoundingClientRect();setHov(pick(e.clientX-b.left,e.clientY-b.top))});
+cv.addEventListener('click',e=>{auto=false;const b=cv.getBoundingClientRect(),id=pick(e.clientX-b.left,e.clientY-b.top);if(id){sel=id;byId[id].pulse=1;showCard(id)}else{sel=null;vcard.classList.remove('on')}hovG=null;setHov(id);if(still)draw()});
 new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
 const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
 setView(0,false);if(!still)requestAnimationFrame(tick);else draw();
